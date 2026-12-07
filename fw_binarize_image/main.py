@@ -64,7 +64,7 @@ def run(client: CoreClient, gtk_context: GearToolkitContext):
     nib.save(out_im, out_path)
 
     # upload to acquisition in the same session
-    acq.upload_file(out_path, name=out_fn)
+    acq.upload_file(out_path)  # uploaded name is the file basename, out_fn
 
     # remove temp files
     shutil.rmtree('output', ignore_errors=True)
